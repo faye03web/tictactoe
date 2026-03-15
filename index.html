@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating decorations -->
+  <div class="deco x">✕</div>
+  <div class="deco o">○</div>
+  <div class="deco x">✕</div>
+  <div class="deco o">○</div>
+  <div class="deco o">○</div>
+  <div class="deco x">✕</div>
+  <div class="deco x">✕</div>
+  <div class="deco o">○</div>
+
+  <!-- ===== SCREEN: SPLASH ===== -->
+  <div class="screen active" id="splash">
+    <div class="logo-grid">
+      <div class="logo-cell">T</div>
+      <div class="divv-v" style="grid-column:2;grid-row:1/6"></div>
+      <div class="logo-cell">I</div>
+      <div class="divv-v" style="grid-column:4;grid-row:1/6"></div>
+      <div class="logo-cell">C</div>
+      <div class="divv-h" style="grid-column:1/6;grid-row:2"></div>
+      <div class="logo-cell">T</div>
+      <div class="logo-cell">A</div>
+      <div class="logo-cell">C</div>
+      <div class="divv-h" style="grid-column:1/6;grid-row:4"></div>
+      <div class="logo-cell">T</div>
+      <div class="logo-cell">O</div>
+      <div class="logo-cell">E</div>
+
+    </div>
+    <button class="btn" onclick="showModeSelect()">Let's GO!</button>
+    <!-- FIX: was showScreen('history') — must call showHistory() to load data -->
+    <button class="btn btn-history" onclick="showHistory()">History</button>
+  </div>
+
+  <!-- ===== SCREEN: HISTORY ===== -->
+  <div class="screen" id="history">
+    <h2 class="history-title">History</h2>
+    <div class="history-card">
+      <div class="history-header">
+        <span>Who Won</span>
+        <span>Date</span>
+        <span>Moves</span>
+      </div>
+      <div class="history-list" id="historyList">
+        <p class="history-empty">No matches yet. Play a game!</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-orange" onclick="showScreen('splash')">Back</button>
+      <button class="btn btn-clear" onclick="clearHistory()">Clear</button>  <!-- ADD THIS -->
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: MODE SELECT ===== -->
+  <div class="screen" id="modeSelect">
+    <p class="screen-title">Choose Mode</p>
+    <div class="mode-cards">
+      <button class="mode-card" onclick="selectMode('multi')">
+        <span class="mode-icon">👥</span>
+        <span class="mode-label">Multiplayer</span>
+        <span class="mode-sub">2 Players · Same Device</span>
+      </button>
+      <button class="mode-card" onclick="selectMode('ai')">
+        <span class="mode-icon">🤖</span>
+        <span class="mode-label">VS AI</span>
+        <span class="mode-sub">Play against the computer</span>
+      </button>
+    </div>
+    <button class="btn-sm" onclick="showScreen('splash')">← Back</button>
+  </div>
+
+  <!-- ===== SCREEN: DIFFICULTY SELECT ===== -->
+  <div class="screen" id="diffSelect">
+    <p class="screen-title">Choose Difficulty</p>
+    <div class="diff-cards">
+      <button class="diff-card easy" onclick="selectDiff('easy')">
+        <span class="diff-icon">🌱</span>
+        <span class="diff-label">Easy</span>
+        <span class="diff-sub">Random moves</span>
+      </button>
+      <button class="diff-card medium" onclick="selectDiff('medium')">
+        <span class="diff-icon">⚡</span>
+        <span class="diff-label">Medium</span>
+        <span class="diff-sub">Blocks &amp; attacks</span>
+      </button>
+      <button class="diff-card hard" onclick="selectDiff('hard')">
+        <span class="diff-icon">💀</span>
+        <span class="diff-label">Hard</span>
+        <span class="diff-sub">Unbeatable AI</span>
+      </button>
+    </div>
+    <button class="btn-sm" onclick="showScreen('modeSelect')">← Back</button>
+  </div>
+
+  <!-- ===== SCREEN: GAME ===== -->
+  <div class="screen" id="game">
+
+    <!-- Last Match Record -->
+    <div class="last-match" id="lastMatchBanner" style="display:none;">
+      <span class="last-match-label">LAST MATCH</span>
+      <span class="last-match-result" id="lastMatchResult"></span>
+      <span class="last-match-detail" id="lastMatchDetail"></span>
+    </div>
+
+    <!-- Scoreboard -->
+    <div class="score-row">
+      <div class="score-box">
+        <div class="score-label" id="labelX">X</div>
+        <div class="score-val x-col" id="scoreX">0</div>
+      </div>
+      <div class="score-box">
+        <div class="score-label">DRAW</div>
+        <div class="score-val draw-col" id="scoreDraw">0</div>
+      </div>
+      <div class="score-box">
+        <div class="score-label" id="labelO">O</div>
+        <div class="score-val o-col" id="scoreO">0</div>
+      </div>
+    </div>
+
+    <!-- Mode + difficulty badge -->
+    <div class="badge-row">
+      <span class="badge" id="modeBadge"></span>
+    </div>
+
+    <!-- Turn indicator -->
+    <div class="turn-indicator">
+      <div class="turn-pip active-x" id="pipX"></div>
+      <div class="status" id="status">X's turn</div>
+      <div class="turn-pip" id="pipO"></div>
+    </div>
+
+    <!-- Board -->
+    <div class="board-wrap">
+      <div class="board" id="board"></div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-row">
+      <button class="btn-sm" onclick="resetBoard()">New Round</button>
+      <button class="btn-sm" onclick="showScreen('modeSelect'); resetAll()">Menu</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

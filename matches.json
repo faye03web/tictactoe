@@ -1,0 +1,221 @@
+{
+  "matches": [
+    {
+      "id": 1,
+      "winner": null,
+      "mode": "multi",
+      "difficulty": null,
+      "board": [
+        "O",
+        "X",
+        "O",
+        "O",
+        "X",
+        "X",
+        "X",
+        "O",
+        "X"
+      ],
+      "createdAt": "2026-03-13T02:14:13.035Z"
+    },
+    {
+      "id": 2,
+      "winner": "O",
+      "mode": "ai",
+      "difficulty": "medium",
+      "board": [
+        "X",
+        "X",
+        "O",
+        "X",
+        "O",
+        null,
+        "O",
+        null,
+        null
+      ],
+      "createdAt": "2026-03-13T02:18:27.186Z"
+    },
+    {
+      "id": 3,
+      "winner": "O",
+      "mode": "ai",
+      "difficulty": "medium",
+      "board": [
+        "O",
+        "O",
+        "X",
+        "O",
+        "X",
+        null,
+        "O",
+        "X",
+        "X"
+      ],
+      "createdAt": "2026-03-13T02:29:50.976Z"
+    },
+    {
+      "id": 4,
+      "winner": "X",
+      "mode": "ai",
+      "difficulty": "medium",
+      "board": [
+        "O",
+        "O",
+        "X",
+        null,
+        "X",
+        "X",
+        "O",
+        null,
+        "X"
+      ],
+      "createdAt": "2026-03-13T02:37:05.293Z"
+    },
+    {
+      "id": 5,
+      "winner": "O",
+      "mode": "ai",
+      "difficulty": "medium",
+      "board": [
+        "O",
+        "X",
+        "X",
+        "X",
+        "O",
+        "X",
+        null,
+        "O",
+        "O"
+      ],
+      "createdAt": "2026-03-13T02:37:23.053Z"
+    },
+    {
+      "id": 6,
+      "winner": "X",
+      "mode": "multi",
+      "difficulty": null,
+      "board": [
+        "X",
+        "X",
+        "X",
+        null,
+        "X",
+        "O",
+        "O",
+        "O",
+        null
+      ],
+      "createdAt": "2026-03-13T02:38:16.271Z"
+    },
+    {
+      "id": 7,
+      "winner": null,
+      "mode": "multi",
+      "difficulty": null,
+      "board": [
+        "X",
+        "O",
+        "O",
+        "O",
+        "X",
+        "X",
+        "X",
+        "X",
+        "O"
+      ],
+      "createdAt": "2026-03-13T02:38:25.681Z"
+    },
+    {
+      "id": 8,
+      "winner": null,
+      "mode": "ai",
+      "difficulty": "medium",
+      "board": [
+        "O",
+        "X",
+        "X",
+        "X",
+        "X",
+        "O",
+        "O",
+        "O",
+        "X"
+      ],
+      "createdAt": "2026-03-13T02:48:10.423Z"
+    },
+    {
+      "id": 9,
+      "winner": null,
+      "mode": "ai",
+      "difficulty": "medium",
+      "board": [
+        "X",
+        "X",
+        "O",
+        "O",
+        "O",
+        "X",
+        "X",
+        "O",
+        "X"
+      ],
+      "createdAt": "2026-03-13T02:48:24.529Z"
+    },
+    {
+      "id": 10,
+      "winner": null,
+      "mode": "ai",
+      "difficulty": "medium",
+      "board": [
+        "X",
+        "O",
+        "X",
+        "O",
+        "X",
+        "X",
+        "O",
+        "X",
+        "O"
+      ],
+      "createdAt": "2026-03-13T02:52:36.339Z"
+    },
+    {
+      "id": 11,
+      "winner": "X",
+      "mode": "multi",
+      "difficulty": null,
+      "board": [
+        null,
+        "X",
+        "O",
+        null,
+        "X",
+        null,
+        null,
+        "X",
+        "O"
+      ],
+      "createdAt": "2026-03-13T03:17:29.057Z"
+    },
+    {
+      "id": 12,
+      "winner": null,
+      "mode": "multi",
+      "difficulty": null,
+      "board": [
+        "O",
+        "X",
+        "X",
+        "X",
+        "X",
+        "O",
+        "O",
+        "O",
+        "X"
+      ],
+      "createdAt": "2026-03-13T03:21:01.323Z"
+    }
+  ],
+  "nextId": 13
+}
